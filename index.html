@@ -1,0 +1,159 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>For Shrutii ❤️</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <section class="welcome" id="welcome">
+    <div class="welcome-heart">♡</div>
+    <p class="small-text">A LITTLE WORLD MADE FOR YOU</p>
+
+    <h1>Hey Shrutii...</h1>
+    <h2> Bhondu ❤️</h2>
+
+    <p class="welcome-message" id="randomMessage"></p>
+
+    <button class="open-button" onclick="enterWebsite()">
+      Open Your Letters 💌
+    </button>
+
+    <p class="bottom-text">Made with love  ♡</p>
+  </section>
+
+  <main class="container hidden" id="mainContent">
+    <div class="heart">♡</div>
+    <h1>Open When...</h1>
+    <p class="subtitle">A few little letters, just for you ❤️</p>
+
+    <div class="letters" id="letters"></div>
+
+    <button class="replay-button" type="button" data-replay-surprise>
+      Replay your December surprise ✨
+    </button>
+
+    <p class="footer">Forever your Bhondu ♡</p>
+
+    <section class="december-section" id="decemberChapter" aria-labelledby="decemberTitle">
+      <div class="fairy-lights" aria-hidden="true"></div>
+      <div class="floating-hearts" aria-hidden="true">
+        <span>♡</span><span>♥</span><span>♡</span><span>♥</span><span>♡</span>
+      </div>
+      <p class="chapter-eyebrow">A LITTLE CHAPTER OF US</p>
+      <h2 id="decemberTitle">December – The Month We Met ❤️</h2>
+      <p class="chapter-subtitle">Some months are special, but this December will always have a little piece of my heart.</p>
+
+      <div class="chapter-story">
+        <p>Shrutii, December mere liye ab sirf ek month nahi raha. Is month ki ek alag hi feeling hai  ❤️</p>
+      </div>
+
+      <div class="timeline" aria-label="Our December story">
+        <article class="timeline-stop">
+          <span class="timeline-dot" aria-hidden="true">♡</span>
+          <p class="timeline-date">A day whwn we talk</p>
+          <h3>The first hello</h3>
+          <p>Ek mulaqat, jo baad mein meri favourite memories mein se ek ban gayi.</p>
+        </article>
+        <article class="timeline-stop">
+          <span class="timeline-dot" aria-hidden="true">♡</span>
+          <p class="timeline-date">Little by little</p>
+          <h3>Getting to know you</h3>
+          <p>Baatein, hasi, aur woh chhote moments jo apne aap special ban gaye.</p>
+        </article>
+        <article class="timeline-stop">
+          <span class="timeline-dot" aria-hidden="true">♡</span>
+          <p class="timeline-date">Still my favourite</p>
+          <h3>Our story, our way</h3>
+          <p>Har memory ke saath, tum meri life ka aur bhi pyaara hissa banti gayi.</p>
+        </article>
+      </div>
+
+      <article class="memory-card">
+        <div class="memory-art has-photo">
+          <img class="memory-photo" id="memoryPhoto" src="assets/Gemini_Generated_Image-2.png" alt="Favorite December memory">
+          <span class="memory-star" aria-hidden="true">✦</span>
+          <span class="memory-heart" aria-hidden="true">♡</span>
+          <span class="memory-caption" aria-hidden="true">a little beginning</span>
+        </div>
+        <div class="memory-copy">
+          <p class="chapter-eyebrow">THE MEMORY I KEEP CLOSE</p>
+          <h3>Our first meeting</h3>
+          <p>It started with one December meeting.</p>
+          <p class="memory-date">12 December 2026</p>
+         </div>
+      </article>
+
+      <div class="surprise-buttons" aria-label="December surprises">
+        <button class="surprise-button" type="button" id="secretButton">Bhondu, ek secret hai...</button>
+        <button class="surprise-button" type="button" id="randomSurpriseButton">Ek aur surprise? 🥺</button>
+        <button class="surprise-button" type="button" id="snowfallButton">December wali feeling ❤️</button>
+      </div>
+
+      <h3 class="december-letters-heading">15 little letters for you, Beta 💌</h3>
+      <p class="december-letters-intro">Har baar page khulega, inki order thodi si badal jayegi — bas tumhare liye ek nayi si feeling.</p>
+      <div class="letters december-letters" id="decemberLetters"></div>
+
+      <section class="final-note" aria-labelledby="finalNoteTitle">
+        <div class="final-note-heart" aria-hidden="true">♡</div>
+        <h3 id="finalNoteTitle">To my Bhondu ❤️</h3>
+        <p>Agar mujhe December ki sabse khoobsurat wajah batani ho, toh woh tum ho.</p>
+        <p>Thank you for becoming such a beautiful part of my life.</p>
+        <p>Aur haan, December chahe har saal aaye, lekin humari pehli December wali mulaqat hamesha special rahegi.</p>
+        <p>love you, Bhondu. ❤️</p>
+        <button class="hug-button" id="hugButton" type="button">One Last Hug? 🤗</button>
+      </section>
+    </section>
+  </main>
+
+  <div class="modal" id="modal">
+    <div class="letter-box">
+      <button class="close" onclick="closeLetter()">×</button>
+      <div class="letter-icon">💌</div>
+      <h2 id="letterTitle"></h2>
+      <p id="letterMessage"></p>
+      <div class="signature">With love, your Bhondu ♡</div>
+    </div>
+  </div>
+
+  <div class="surprise-overlay" id="surpriseOverlay" aria-hidden="true">
+    <section class="surprise-dialog" role="dialog" aria-modal="true" aria-labelledby="surpriseTitle">
+      <button class="surprise-close" type="button" id="closeSurprise" aria-label="Surprise band karo">×</button>
+      <div class="surprise-intro" id="surpriseIntro">
+        <p class="chapter-eyebrow">EK CHHOTI SI DECEMBER SURPRISE</p>
+        <h2 id="surpriseTitle">Meri pyaari Bhondu ❤️</h2>
+        <p>December khatam hone wala hai aur 2027 ka naya saal shuru hone ja raha hai.</p>
+        <p>Dua hai tumhare saare sapne aur wishes naye saal mein poore hon.</p>
+        <p>Hum aaj jaise saath hain, waise hi hamesha saath rahein — har khushi aur har mushkil mein. 🥹</p>
+        <button class="open-button surprise-open-button" id="openSurpriseLetter" type="button">Apna surprise kholo ❤️</button>
+      </div>
+      <div class="surprise-reveal hidden" id="surpriseReveal" aria-live="polite">
+        <div class="envelope" aria-hidden="true">
+          <div class="envelope-letter">♡</div>
+          <div class="envelope-flap"></div>
+        </div>
+        <p class="chapter-eyebrow">TUMHARE BHONDU KI TARAF SE</p>
+        <h2>Humari pyaari si shuruaat ❤️</h2>
+        <p>Shrutii, December ki woh pehli mulaqat meri zindagi ki sabse pyaari yaadon mein se ek ban gayi. Naye saal 2027 mein tumhari har wish poori ho, tum hamesha khush raho, aur hum dono aaj ki tarah hamesha ek doosre ka saath nibhate rahein. Tum meri zindagi ka bahut pyaara hissa ho, Bhondu. ❤️</p>
+        <button class="surprise-done" type="button" id="surpriseDone">Yeh pyaari yaad sambhaal ke rakho ♡</button>
+      </div>
+    </section>
+  </div>
+
+  <div class="snowfall-message" id="snowfallMessage" aria-live="polite">
+    <p>December brought us together, Bhondu. That will always be my favourite kind of winter magic. ❤️</p>
+  </div>
+  <div class="snowfall-layer" id="snowfallLayer" aria-hidden="true"></div>
+
+  <div class="hug-overlay" id="hugOverlay" aria-hidden="true">
+    <div class="hug-hearts" aria-hidden="true">♥　♡　♥</div>
+    <p>Sending you the biggest virtual hug, Beta! ❤️</p>
+    <button type="button" id="closeHug">A hug back to you ♡</button>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
