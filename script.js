@@ -543,4 +543,105 @@ document.addEventListener("keydown", (event) => {
   }
 });
 
+const newYearTimestamp = new Date("2027-01-01T00:00:00+05:30").getTime();
+const countdownSection = document.getElementById("countdownSection");
+const newYearMessage = document.getElementById("newyearMessage");
+const fireworksCanvas = document.getElementById("newyearFireworks");
+const fireworksContext = fireworksCanvas.getContext("2d");
+let fireworksStarted = false;
+let fireworksParticles = [];
+
+function updateNewYearCountdown() {
+  const difference = newYearTimestamp - Date.now();
+
+  if (difference <= 0) {
+    countdownSection.classList.add("hidden");
+    newYearMessage.classList.remove("hidden");
+
+    if (!fireworksStarted) {
+      startNewYearFireworks();
+    }
+
+    return;
+  }
+
+  const values = {
+    newyearDays: Math.floor(difference / 86400000),
+    newyearHours: Math.floor((difference / 3600000) % 24),
+    newyearMinutes: Math.floor((difference / 60000) % 60),
+    newyearSeconds: Math.floor((difference / 1000) % 60)
+  };
+
+  Object.entries(values).forEach(([id, value]) => {
+    document.getElementById(id).textContent = String(value).padStart(2, "0");
+  });
+}
+
+function resizeFireworksCanvas() {
+  const pixelRatio = window.devicePixelRatio || 1;
+  fireworksCanvas.width = Math.floor(window.innerWidth * pixelRatio);
+  fireworksCanvas.height = Math.floor(window.innerHeight * pixelRatio);
+  fireworksCanvas.style.width = `${window.innerWidth}px`;
+  fireworksCanvas.style.height = `${window.innerHeight}px`;
+  fireworksContext.setTransform(pixelRatio, 0, 0, pixelRatio, 0, 0);
+}
+
+function createNewYearFirework(x, y) {
+  const colors = ["#ffd700", "#ff426d", "#ffffff", "#ff9f43", "#b388ff"];
+
+  for (let i = 0; i < 55; i++) {
+    const angle = Math.random() * Math.PI * 2;
+    const speed = Math.random() * 4 + 1.5;
+    fireworksParticles.push({
+      x,
+      y,
+      vx: Math.cos(angle) * speed,
+      vy: Math.sin(angle) * speed,
+      alpha: 1,
+      color: colors[Math.floor(Math.random() * colors.length)]
+    });
+  }
+}
+
+function animateNewYearFireworks() {
+  const width = window.innerWidth;
+  const height = window.innerHeight;
+  fireworksContext.clearRect(0, 0, width, height);
+  fireworksParticles = fireworksParticles.filter((particle) => {
+    particle.x += particle.vx;
+    particle.y += particle.vy;
+    particle.vy += 0.035;
+    particle.alpha -= 0.014;
+
+    if (particle.alpha <= 0) return false;
+
+    fireworksContext.globalAlpha = particle.alpha;
+    fireworksContext.fillStyle = particle.color;
+    fireworksContext.beginPath();
+    fireworksContext.arc(particle.x, particle.y, 2, 0, Math.PI * 2);
+    fireworksContext.fill();
+    return true;
+  });
+  fireworksContext.globalAlpha = 1;
+  window.requestAnimationFrame(animateNewYearFireworks);
+}
+
+function startNewYearFireworks() {
+  if (fireworksStarted) return;
+  fireworksStarted = true;
+  resizeFireworksCanvas();
+  animateNewYearFireworks();
+  createNewYearFirework(window.innerWidth * 0.5, window.innerHeight * 0.3);
+  window.setInterval(() => {
+    createNewYearFirework(
+      Math.random() * window.innerWidth,
+      Math.random() * window.innerHeight * 0.6
+    );
+  }, 700);
+}
+
+window.addEventListener("resize", resizeFireworksCanvas);
+updateNewYearCountdown();
+window.setInterval(updateNewYearCountdown, 1000);
+
 showSurprise();
