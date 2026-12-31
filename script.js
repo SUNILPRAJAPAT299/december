@@ -542,7 +542,6 @@ document.addEventListener("keydown", (event) => {
     closeHug();
   }
 });
-
 const newYearTimestamp = new Date("2027-01-01T00:00:00+05:30").getTime();
 const countdownSection = document.getElementById("countdownSection");
 const newYearMessage = document.getElementById("newyearMessage");
